@@ -117,12 +117,12 @@ document.querySelectorAll(".gallery.compare").forEach((gallery) => {
       ${hasPn ? `<figure><canvas class="c-pn" width="${SIZE}" height="${SIZE}"></canvas><figcaption>${PANEL.extra.label}</figcaption></figure>` : ""}
       <figure class="ours">
         <div class="ours-wrap">
+          <video class="src-video" muted loop playsinline preload="none" aria-hidden="true"></video>
           <canvas class="c-ours" width="${SIZE}" height="${SIZE}" aria-label="${PANEL.caption}. Drag to move the divider between ${PANEL.left.tag} and ${PANEL.right.tag}."></canvas>
           <span class="tag tag-l">${PANEL.left.tag}</span><span class="tag tag-r">${PANEL.right.tag}</span>
         </div>
         <figcaption><b>${PANEL.caption}</b></figcaption>
       </figure>
-      <video class="src-video" muted loop playsinline preload="none" aria-hidden="true"></video>
     </div>`;
 
   const cmp = gallery.querySelector(".cmp");
@@ -176,14 +176,19 @@ document.querySelectorAll(".gallery.compare").forEach((gallery) => {
     tagR.style.opacity = xTop > (tagR.offsetLeft - 6) * k ? 0 : 1; // tags sit at the top edge
   }
 
-  // redraw every decoded frame
-  const hasRVFC = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
-  function loop() {
-    draw();
-    if (!v.paused) hasRVFC ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop);
+  // Redraw on every animation frame while playing (only when the video time moved).
+  // Per-frame video callbacks are not used: browsers may skip them for a video they
+  // consider hidden, which froze the canvas in some browsers.
+  let raf = 0, lastT = -1;
+  function tick() {
+    raf = 0;
+    if (v.paused || v.ended) return;
+    if (v.currentTime !== lastT && v.readyState >= 2) { lastT = v.currentTime; draw(); }
+    raf = requestAnimationFrame(tick);
   }
-  v.addEventListener("play", () => (hasRVFC ? v.requestVideoFrameCallback(loop) : requestAnimationFrame(loop)));
-  ["loadeddata", "seeked", "pause"].forEach((ev) => v.addEventListener(ev, draw));
+  const start = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  ["play", "playing", "timeupdate"].forEach((ev) => v.addEventListener(ev, start));
+  ["loadeddata", "seeked", "pause", "emptied"].forEach((ev) => v.addEventListener(ev, () => { lastT = -1; draw(); }));
   poster.addEventListener("load", draw);
 
   // dragging the divider
