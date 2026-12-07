@@ -95,8 +95,8 @@ h2, h3 { text-align: center; }
 .tabs button:hover { color: var(--ink); }
 .tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 .gallery .frame { overflow-x: auto; overflow-y: hidden; }
-.gallery video { width: 100%; cursor: pointer; }
-.gallery:not(.gallery-narrow) video { min-width: 640px; }
+.gallery .frame video { width: 100%; cursor: pointer; }
+.gallery:not(.gallery-narrow) .frame video { min-width: 640px; }
 
 /* ---------- compare player ---------- */
 .cmp { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -109,7 +109,7 @@ h2, h3 { text-align: center; }
 .cmp .c-input, .cmp .c-pn { cursor: pointer; }
 .cmp figcaption { text-align: center; font-size: 0.9rem; color: var(--ink-2); margin-top: 8px; }
 .cmp figcaption b { color: var(--ink); font-weight: 600; }
-.ours-wrap { position: relative; }
+.ours-wrap { position: relative; overflow: hidden; }
 .c-ours { cursor: ew-resize; touch-action: none; }
 .tag {
   position: absolute; top: 8px; padding: 3px 7px; border-radius: 4px;
@@ -119,7 +119,7 @@ h2, h3 { text-align: center; }
 .tag-l { left: 8px; }
 .tag-r { right: 8px; }
 /* the source video sits, full size, directly under the opaque "Ours" canvas so browsers treat it as on screen */
-.src-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }
+.src-video { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-width: none; object-fit: cover; pointer-events: none; z-index: 0; }
 .c-ours { position: relative; z-index: 1; }
 .tag { z-index: 2; }
 
