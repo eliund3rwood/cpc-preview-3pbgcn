@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=4">
+<link rel="stylesheet" href="static/css/style.css?v=5">
 </head>
 <body>
 
@@ -60,8 +60,10 @@
 <main>
 
 <section class="teaser">
-  <video class="lazy" muted loop playsinline preload="none" data-src="static/videos/hero_cow.mp4" poster="static/images/hero_cow.jpg" width="1536" height="512" aria-label="Input photo, then an orbit around our reconstructed depth and color, which reveals a cow hidden behind the board."></video>
-  <div class="teaser-labels"><span>Input photo</span><span>Our depth</span><span>Our color</span></div>
+  <a href="static/images/teaser.webp" class="teaser-fig">
+    <img src="static/images/teaser.webp" width="2400" height="899" fetchpriority="high"
+      alt="(a) A laser lights visible points in a room; second-bounce light and shadows reveal a cow hidden behind an occluder. (b) A co-located single-photon LiDAR and RGB camera capture time-of-flight measurements and one RGB image. (c) Our estimated depth and RGB, including the hidden cow, from novel views. (d) On a real scene, our novel views have cleaner geometry than PlatoNeRF and are textured.">
+  </a>
   <p class="tldr">
     From a single view of co-located RGB and two-bounce LiDAR, we reconstruct complete,
     textured 3D scenes, including fully hidden objects.

@@ -62,8 +62,8 @@ p { margin: 0 0 1rem; }
 
 /* ---------- teaser ---------- */
 .teaser { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 48px auto 0; padding: 0 var(--gutter); }
-.teaser video { width: 100%; aspect-ratio: 3 / 1; background: #f3f4f6; }
-.teaser-labels { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; font-size: 0.88rem; color: var(--ink-3); margin-top: 8px; }
+.teaser-fig { display: block; cursor: zoom-in; }
+.teaser-fig img { width: 100%; }
 .tldr { text-align: center; font-size: 1.15rem; max-width: 40ch; margin: 22px auto 0; line-height: 1.5; }
 
 /* ---------- sections ---------- */
