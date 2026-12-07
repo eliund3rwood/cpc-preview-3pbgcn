@@ -36,11 +36,12 @@ function swapSource(v, src, poster) {
   v.dataset.src = src;
   if (poster !== undefined) v.poster = poster;
   if (v.getAttribute("src") || visible.has(v)) {
+    // preload="none" would stop a new src from loading on its own, so load it explicitly
+    v.preload = "auto";
     v.src = src;
-    v.addEventListener("loadedmetadata", () => {
-      v.currentTime = frac * v.duration;
-      if (!v.dataset.userPaused && visible.has(v)) v.play().catch(() => {});
-    }, { once: true });
+    v.addEventListener("loadedmetadata", () => { v.currentTime = frac * v.duration; }, { once: true });
+    if (!v.dataset.userPaused && visible.has(v)) v.play().catch(() => {});
+    else v.load();
   }
 }
 
