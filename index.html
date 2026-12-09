@@ -4,21 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Coloring Plato's Cave</title>
-<!-- TODO: remove this line when the preprint is posted, so search engines can index the page. -->
-<meta name="robots" content="noindex, nofollow">
-
+<link rel="canonical" href="https://platogrt.github.io/">
 <meta name="description" content="Textured 3D reconstruction, including hidden objects, from a single RGB image and two-bounce LiDAR.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR">
 <meta property="og:description" content="Textured 3D reconstruction, including hidden objects, from a single RGB image and two-bounce LiDAR.">
-<!-- TODO: once the site is live, make this absolute, e.g. https://USERNAME.github.io/REPO/static/images/og.jpg -->
-<meta property="og:image" content="static/images/og.jpg">
+<meta property="og:url" content="https://platogrt.github.io/">
+<meta property="og:image" content="https://platogrt.github.io/static/images/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4ea8'/%3E%3Cpath d='M7 25 L12 8 L25 11' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='8' r='2.6' fill='white'/%3E%3Ccircle cx='25' cy='11' r='2.6' fill='white'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="static/css/style.css?v=5">
+<link rel="stylesheet" href="static/css/style.css?v=6">
 </head>
 <body>
 
@@ -91,9 +89,12 @@
 
 <section id="video" class="text-wide">
   <h2>Video</h2>
-  <video class="overview" controls playsinline preload="none" poster="static/images/overview_poster.jpg" width="1280" height="720">
-    <source src="static/videos/overview.mp4" type="video/mp4">
-  </video>
+  <iframe class="overview" width="1658" height="933" loading="lazy"
+    src="https://www.youtube.com/embed/jxuKkQWhVbY"
+    title="Coloring Plato's Cave: Generative Single-View 3D Reconstruction from RGB and Two-Bounce LiDAR"
+    frameborder="0"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </section>
 
 <section class="text">
@@ -132,7 +133,7 @@
 
 <section class="text caption">
   <h2>Additional results</h2>
-  <h3>Degraded LiDAR</h3>
+  <h3>LiDAR resolution and illumination points</h3>
   <p>Depth from LiDAR alone and after our RGB refinement, as the sensor gets coarser or the illumination sparser. Drag across our result to compare the two.</p>
 </section>
 <div class="gallery compare compare-2" data-layout="refine" data-scenes="abl_full:Full sensor, abl_s8:64² pixels, abl_s16:32² pixels, abl_s32:16² pixels, abl_t256:256 ps bins, abl_t512:512 ps bins, abl_l12:12 illumination points, abl_l6:6 illumination points"></div>

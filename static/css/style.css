@@ -78,7 +78,7 @@ h2, h3 { text-align: center; }
 .text h2 { margin-bottom: 1rem; }
 .caption p { text-align: center; }
 
-.overview { width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 6px; }
+.overview { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border: 0; background: #000; border-radius: 6px; }
 
 .figure { max-width: calc(var(--wide) + 2 * var(--gutter)); margin: 24px auto 0; padding: 0 var(--gutter); }
 .figure img { width: 100%; }
